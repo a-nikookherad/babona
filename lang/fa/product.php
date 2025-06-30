@@ -12,6 +12,7 @@ return [
     "inventory_location" => "آدرس انبار",
     "color" => "رنگ",
     "price" => "قیمت",
+    "tags" => "تگ ها",
     "gross_price" => "قیمت تمام شده",
     "stock" => "تعداد محصول در انبار",
     "discount" => "تخفیف به درصد",

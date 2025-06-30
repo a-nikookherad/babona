@@ -214,9 +214,7 @@ class ProductResource extends Resource
                         ->afterStateUpdated(function (Set $set, $state) {
                             $set('slug', PersianSlug::make($state));
                         }),
-                    Forms\Components\Select::make('category_id')
-                        ->label(trans("product.category_id"))
-                        ->relationship('category', 'fa_name'),
+
                     Forms\Components\TextInput::make('style')
                         ->label(trans("product.style"))
                         ->maxLength(255),
@@ -234,6 +232,13 @@ class ProductResource extends Resource
                         ->label(trans("product.status"))
                         ->enum(ProductStatusEnum::class)
                         ->options(ProductStatusEnum::class),
+                    Forms\Components\Select::make('category_id')
+                        ->label(trans("product.category_id"))
+                        ->relationship('category', 'fa_name'),
+                    Forms\Components\Select::make("tag")
+                        ->relationship("tags", "name")
+                        ->multiple()
+                        ->label(trans("product.tags")),
                     Forms\Components\Textarea::make('brief')
                         ->label(trans("product.brief"))
                         ->maxLength(255)
@@ -241,6 +246,8 @@ class ProductResource extends Resource
                     Forms\Components\RichEditor::make('description')
                         ->label(trans("product.description"))
                         ->columnSpanFull(),
+
+
                 ]),
         ];
     }
@@ -313,7 +320,6 @@ class ProductResource extends Resource
         return [
             Forms\Components\Grid::make()
                 ->schema([
-
                     Forms\Components\TextInput::make('meta_tag_title')
                         ->label(trans("product.meta_tag_title"))
                         ->inlineLabel()

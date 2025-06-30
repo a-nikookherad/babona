@@ -26,26 +26,11 @@ class CreateProduct extends CreateRecord
     protected function handleRecordCreation(array $data): Product
     {
 
-
         $product = Product::create($data);
-        $productDetails = new ProductDetail();
-        $productDetails->size = $data["size"];
-        $productDetails->color = "";
-        $productDetails->price = "";
-        $productDetails->tax = "";
-        $productDetails->discount = "";
-        $productDetails->discount_expired_at = "";
-        $productDetails->quantity_add_from_prev = "";
-        $productDetails->quantity = "";
-        $productDetails->quantity_remain_before_deleting = "";
-        $productDetails->net_price = "";
-        $productDetails->product_id = "";
-        $productDetails->merchant_id = "";
-        $productDetails->add_by_user_id = "";
         $this->storeThumbnail($data, $product);
         $this->storeAttachments($data, $product);
-
         $this->storeProductDetailsAndInventories($data, $product);
+        $this->setTags($data, $product);
 
         return $product;
     }
@@ -96,6 +81,17 @@ class CreateProduct extends CreateRecord
 
         foreach ($data["attachments"] as $attachment) {
             $this->attachImage($product, $attachment, 'attachment');
+        }
+    }
+
+    protected function setTags(array $data, $product)
+    {
+        if (empty($data["tags"])) {
+            return;
+        }
+
+        foreach ($data["tags"] as $tag) {
+            tempTags($product)->tagIt($tag["name"] ?? $tag, now()->addDays(7), ["description" => $tag["description"] ?? "Product's tags"]);
         }
     }
 }
