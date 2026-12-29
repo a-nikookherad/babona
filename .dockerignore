@@ -1,0 +1,40 @@
+# VCS and local tooling
+.git
+.github
+.idea
+.vscode
+.fleet
+.zed
+
+# Secrets and local env (the container gets its env from docker-compose)
+.env
+.env.*
+!.env.example
+
+# Dependencies and build output (rebuilt inside the image)
+node_modules
+vendor
+public/build
+public/hot
+public/storage
+
+# Runtime data
+storage/logs/*
+!storage/logs/.gitkeep
+storage/framework/cache/data
+storage/framework/sessions/*
+storage/framework/views/*
+storage/framework/testing
+storage/app/public/*
+storage/app/private/*
+bootstrap/cache/*.php
+database/*.sqlite
+
+# Misc
+tests
+phpunit.xml
+.phpunit.cache
+.phpunit.result.cache
+*.log
+Dockerfile
+docker-compose.yml
